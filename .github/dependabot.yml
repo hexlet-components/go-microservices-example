@@ -26,14 +26,25 @@ updates:
       default-days: 7
     schedule:
       interval: weekly
-    open-pull-requests-limit: 1
+    open-pull-requests-limit: 2
     groups:
-      go-dependencies:
+      gomod-minor-patch:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
+      gomod-major:
+        patterns: ["*"]
+        update-types: ["major"]
   - package-ecosystem: github-actions
     directory: /
     cooldown:
       default-days: 7
     schedule:
       interval: weekly
-    open-pull-requests-limit: 1
+    open-pull-requests-limit: 2
+    groups:
+      github-actions-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      github-actions-major:
+        patterns: ["*"]
+        update-types: ["major"]
