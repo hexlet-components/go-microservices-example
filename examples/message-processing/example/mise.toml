@@ -59,3 +59,6 @@ run = ["mise run setup","mise daemons start pg broker","bash ../../../scripts/la
 
 [tasks.test]
 run = ["mise run setup","mise daemons start pg broker","go test -count=1 -v ./..."]
+
+[tasks.smoke]
+run = "go run ../../../scripts/smoke.go events"

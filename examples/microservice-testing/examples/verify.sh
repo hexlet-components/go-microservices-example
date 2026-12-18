@@ -9,10 +9,8 @@ export AUDIT_TEST_DATABASE_URL="$AUDIT_TEST_REQUESTS_DSN"
 export OUTBOX_TEST_DATABASE_URL="$AUDIT_TEST_REQUESTS_DSN"
 export DATABASE_URL="$AUDIT_TEST_REQUESTS_DSN"
 export KAFKA_BROKERS="$AUDIT_TEST_BROKERS"
-# Use sibling lessons in a checkout and bundled modules in a download.
-for pair in basic:basic-application rpc:synchronous-communication events:asynchronous-communication isolation:fault-isolation consumer:idempotent-consumer outbox:data-and-events failures:message-failures compatibility:contract-evolution migration:database-evolution; do
-  module=${pair%%:*}
-  if [ ! -d "$module" ]; then module="../../${pair#*:}/example"; fi
+for lesson in basic-application synchronous-communication asynchronous-communication fault-isolation idempotent-consumer data-and-events message-failures contract-evolution database-evolution; do
+  module="../../$lesson/example"
   echo "Checking $module"
   (cd "$module" && go test -count=1 -race -v ./...)
 done

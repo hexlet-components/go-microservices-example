@@ -32,3 +32,6 @@ run = ["mise run setup","mise daemons start"]
 
 [tasks.test]
 run = ["mise run setup","mise daemons start pg broker","bash verify.sh"]
+
+[tasks.smoke]
+run = "pg_isready -h 127.0.0.1 -p 57438 -d requests -U requests && .lab/kafka/bin/kafka-topics.sh --bootstrap-server $KAFKA_BROKERS --list"
