@@ -1,0 +1,39 @@
+[settings]
+experimental = true
+
+[tools]
+go = "1.27.5"
+pitchfork = "2.39.0"
+postgres = "18.7"
+java = "temurin-21"
+
+[env]
+DATABASE_URL = "postgres://requests:requests-local@127.0.0.1:57438/requests?sslmode=disable"
+TRACE_TEST_DATABASE_URL = "postgres://requests:requests-local@127.0.0.1:57438/requests?sslmode=disable"
+KAFKA_BROKERS = "127.0.0.1:19092"
+LOG_DIR = "{{config_root}}/.lab/kafka-logs"
+OTLP_ENDPOINT = "127.0.0.1:4317"
+
+[daemons.pg]
+run = "exec postgres -D .lab/db -p 57438 -k '' -h 127.0.0.1"
+ready_cmd = "pg_isready -h 127.0.0.1 -p 57438 -d requests -U requests"
+
+[daemons.broker]
+run = "exec .lab/kafka/bin/kafka-server-start.sh .lab/server.properties"
+ready_port = 19092
+
+[daemons.jaeger]
+run = "exec .lab/jaeger/jaeger"
+ready_port = 16686
+
+[tasks.trace]
+run = "go run ./cmd/tracedemo"
+
+[tasks.setup]
+run = "bash ../../../scripts/lab.sh pg broker jaeger"
+
+[tasks.start]
+run = ["mise run setup","mise daemons start"]
+
+[tasks.test]
+run = ["mise run setup","mise daemons start pg broker","go test -count=1 -v ./..."]

@@ -1,0 +1,9 @@
+[tools]
+go = "1.27.5"
+protoc = "36.2"
+
+[tasks.generate]
+run = "bash generate.sh"
+
+[tasks.test]
+run = ["go test -count=1 -v ./..."]

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP = {'.git', '.tools', '.bin', '__pycache__', '.DS_Store', 'local.env', 'certs'}
+SKIP = {'.git', '.lab', '.tools', '.bin', '__pycache__', '.DS_Store', 'local.env', 'certs'}
 
 
 def files(directory: Path) -> list[Path]:
@@ -26,12 +26,18 @@ def build(manifest: dict[str, Any]) -> None:
     for archive in manifest['archives']:
         with tempfile.TemporaryDirectory(prefix='go-microservices-package-') as temporary:
             source = ROOT / archive['source']
+            # Downloaded examples must work outside the repository.
+            ignore = shutil.ignore_patterns(*SKIP, '*.log')
+            local = Path(temporary) / 'lesson'
+            shutil.copytree(source, local, ignore=ignore)
+            config = local / 'mise.toml'
+            if '../../../scripts/lab.sh' in config.read_text():
+                shutil.copy2(ROOT / 'scripts/lab.sh', local / 'lab.sh')
+                config.write_text(config.read_text().replace('../../../scripts/lab.sh', './lab.sh'))
+            source = local
             if archive['lesson'] == 'microservice-testing':
-                generated = Path(temporary) / 'examples'
-                shutil.copytree(source, generated)
                 for name, lesson in manifest['test_bundle'].items():
-                    shutil.copytree(ROOT / 'examples' / lesson / 'example', generated / name, ignore=shutil.ignore_patterns('.tools', '.bin', '*.log'))
-                source = generated
+                    shutil.copytree(ROOT / 'examples' / lesson / 'example', source / name, ignore=shutil.ignore_patterns(*SKIP, '*.log', 'mise.toml'))
             destination = output / archive['file']
             if archive['format'] == 'zip':
                 with zipfile.ZipFile(destination, 'w', zipfile.ZIP_DEFLATED) as target:

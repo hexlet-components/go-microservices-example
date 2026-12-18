@@ -60,7 +60,7 @@ func run(role string) error {
 	if err != nil {
 		return err
 	}
-	options := []kgo.Opt{kgo.SeedBrokers("localhost:19092"), kgo.RequiredAcks(kgo.AllISRAcks())}
+	options := []kgo.Opt{kgo.SeedBrokers(os.Getenv("KAFKA_BROKERS")), kgo.RequiredAcks(kgo.AllISRAcks())}
 	if role == "checks" || role == "reports" {
 		topic := "audit-created"
 		if role == "reports" {

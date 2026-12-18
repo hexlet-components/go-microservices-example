@@ -17,16 +17,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+      - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db
         with:
-          go-version: stable
+          version: '2026.12.10'
+          install: false
           cache: false
-      - name: Start PostgreSQL and Kafka
-        run: docker compose up -d --wait
-      - name: Check all snapshots
-        run: bash scripts/check.sh
-      - name: Package lesson downloads
-        run: python3 scripts/package.py
-      - name: Stop dependencies
-        if: always()
-        run: docker compose down --volumes
+      - name: Run examples and verify lesson downloads
+        env:
+          MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+          MISE_EXPERIMENTAL: '1'
+        run: |
+          mise -C examples/asynchronous-communication/example install
+          bash scripts/ci.sh

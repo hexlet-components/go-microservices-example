@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package checks.v1;
+option go_package = "hexlet.local/protocol-buffers/checks";
+
+message Finding {
+  string page_url = 1;
+  string code = 2;
+}
+
+message GetResultResponse {
+  string result_id = 1;
+  string audit_id = 2;
+  repeated Finding findings = 3;
+  optional int64 elapsed_ms = 4;
+}

@@ -1,5 +1,4 @@
 {
-  "tag": "course-2026-11-22",
   "archives": [
     {
       "lesson": "basic-application",
@@ -7,6 +6,22 @@
       "file": "audit-example.zip",
       "source": "examples/basic-application/example",
       "prefix": "audit-example",
+      "format": "zip"
+    },
+    {
+      "lesson": "modular-monolith",
+      "asset": "modular-monolith.zip",
+      "file": "modular-monolith.zip",
+      "source": "examples/modular-monolith/example",
+      "prefix": "example",
+      "format": "zip"
+    },
+    {
+      "lesson": "service-boundaries",
+      "asset": "service-boundaries.zip",
+      "file": "service-boundaries.zip",
+      "source": "examples/service-boundaries/example",
+      "prefix": "example",
       "format": "zip"
     },
     {
@@ -26,6 +41,14 @@
       "format": "zip"
     },
     {
+      "lesson": "data-ownership",
+      "asset": "data-ownership.zip",
+      "file": "data-ownership.zip",
+      "source": "examples/data-ownership/example",
+      "prefix": "example",
+      "format": "zip"
+    },
+    {
       "lesson": "service-configuration",
       "asset": "example.tar.gz",
       "file": "service-configuration--example.tar.gz",
@@ -34,28 +57,12 @@
       "format": "tar.gz"
     },
     {
-      "lesson": "synchronous-communication",
-      "asset": "checks-rpc-example.zip",
-      "file": "checks-rpc-example.zip",
-      "source": "examples/synchronous-communication/example",
-      "prefix": "checks-rpc-example",
+      "lesson": "service-logging",
+      "asset": "service-logging.zip",
+      "file": "service-logging.zip",
+      "source": "examples/service-logging/example",
+      "prefix": "example",
       "format": "zip"
-    },
-    {
-      "lesson": "asynchronous-communication",
-      "asset": "example.tar.gz",
-      "file": "asynchronous-communication--example.tar.gz",
-      "source": "examples/asynchronous-communication/example",
-      "prefix": "example",
-      "format": "tar.gz"
-    },
-    {
-      "lesson": "message-processing",
-      "asset": "example.tar.gz",
-      "file": "message-processing--example.tar.gz",
-      "source": "examples/message-processing/example",
-      "prefix": "example",
-      "format": "tar.gz"
     },
     {
       "lesson": "partial-failures",
@@ -90,6 +97,62 @@
       "format": "tar.gz"
     },
     {
+      "lesson": "protocol-buffers",
+      "asset": "protocol-buffers.zip",
+      "file": "protocol-buffers.zip",
+      "source": "examples/protocol-buffers/example",
+      "prefix": "example",
+      "format": "zip"
+    },
+    {
+      "lesson": "synchronous-communication",
+      "asset": "checks-rpc-example.zip",
+      "file": "checks-rpc-example.zip",
+      "source": "examples/synchronous-communication/example",
+      "prefix": "checks-rpc-example",
+      "format": "zip"
+    },
+    {
+      "lesson": "commands-and-events",
+      "asset": "commands-and-events.zip",
+      "file": "commands-and-events.zip",
+      "source": "examples/commands-and-events/example",
+      "prefix": "example",
+      "format": "zip"
+    },
+    {
+      "lesson": "apache-kafka",
+      "asset": "apache-kafka.zip",
+      "file": "apache-kafka.zip",
+      "source": "examples/apache-kafka/example",
+      "prefix": "example",
+      "format": "zip"
+    },
+    {
+      "lesson": "asynchronous-communication",
+      "asset": "example.tar.gz",
+      "file": "asynchronous-communication--example.tar.gz",
+      "source": "examples/asynchronous-communication/example",
+      "prefix": "example",
+      "format": "tar.gz"
+    },
+    {
+      "lesson": "message-processing",
+      "asset": "example.tar.gz",
+      "file": "message-processing--example.tar.gz",
+      "source": "examples/message-processing/example",
+      "prefix": "example",
+      "format": "tar.gz"
+    },
+    {
+      "lesson": "consumer-offsets",
+      "asset": "consumer-offsets.zip",
+      "file": "consumer-offsets.zip",
+      "source": "examples/consumer-offsets/example",
+      "prefix": "example",
+      "format": "zip"
+    },
+    {
       "lesson": "idempotent-consumer",
       "asset": "example.tar.gz",
       "file": "idempotent-consumer--example.tar.gz",
@@ -114,6 +177,14 @@
       "format": "zip"
     },
     {
+      "lesson": "saga",
+      "asset": "saga.zip",
+      "file": "saga.zip",
+      "source": "examples/saga/example",
+      "prefix": "example",
+      "format": "zip"
+    },
+    {
       "lesson": "service-telemetry",
       "asset": "example.tar.gz",
       "file": "service-telemetry--example.tar.gz",
@@ -122,10 +193,26 @@
       "format": "tar.gz"
     },
     {
+      "lesson": "opentelemetry",
+      "asset": "opentelemetry.zip",
+      "file": "opentelemetry.zip",
+      "source": "examples/opentelemetry/example",
+      "prefix": "example",
+      "format": "zip"
+    },
+    {
       "lesson": "distributed-tracing",
       "asset": "tracing-example.zip",
       "file": "tracing-example.zip",
       "source": "examples/distributed-tracing/example",
+      "prefix": "example",
+      "format": "zip"
+    },
+    {
+      "lesson": "api-gateway",
+      "asset": "api-gateway.zip",
+      "file": "api-gateway.zip",
+      "source": "examples/api-gateway/example",
       "prefix": "example",
       "format": "zip"
     },
