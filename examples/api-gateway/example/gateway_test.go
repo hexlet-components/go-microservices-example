@@ -14,6 +14,8 @@ func TestGateway(t *testing.T) {
 		switch r.Method + " " + r.URL.Path {
 		case "POST /audits":
 			w.WriteHeader(202)
+		case "GET /audits/a2":
+			io.WriteString(w, `{"audit_id":"a2","url":"http://localhost:8090/"}`)
 		case "GET /audits/a1":
 			io.WriteString(w, `{"audit_id":"a1","url":"http://localhost:8090/"}`)
 		default:
@@ -22,6 +24,10 @@ func TestGateway(t *testing.T) {
 	}))
 	defer requests.Close()
 	reports := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/reports/a2" {
+			io.WriteString(w, `{"ready":true,"findings":[{"page_url":"http://localhost:8090/","code":"missing-content-security-policy"}]}`)
+			return
+		}
 		if r.URL.Path != "/reports/a1" {
 			w.WriteHeader(404)
 			return
@@ -47,6 +53,15 @@ func TestGateway(t *testing.T) {
 	var reply Response
 	if err := json.Unmarshal(w.Body.Bytes(), &reply); err != nil || reply.ID != "a1" || reply.Ready || reply.Findings == nil {
 		t.Fatal(reply, err)
+	}
+	w = call("GET", "/audits/a2/report", 200)
+	var ready Response
+	if err := json.Unmarshal(w.Body.Bytes(), &ready); err != nil {
+		t.Fatal(err)
+	}
+	want := Finding{PageURL: "http://localhost:8090/", Code: "missing-content-security-policy"}
+	if ready.ID != "a2" || !ready.Ready || len(ready.Findings) != 1 || ready.Findings[0] != want {
+		t.Fatal(ready)
 	}
 	reports.Close()
 	call("GET", "/audits/a1/report", 503)

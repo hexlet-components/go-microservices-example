@@ -13,9 +13,13 @@ type Audit struct {
 	ID  string `json:"audit_id"`
 	URL string `json:"url"`
 }
+type Finding struct {
+	PageURL string `json:"page_url"`
+	Code    string `json:"code"`
+}
 type Report struct {
-	Ready    bool     `json:"ready"`
-	Findings []string `json:"findings"`
+	Ready    bool      `json:"ready"`
+	Findings []Finding `json:"findings"`
 }
 type Response struct {
 	Audit
