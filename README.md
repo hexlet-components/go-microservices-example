@@ -1,10 +1,25 @@
+<div align="center">
+
+<a href="https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=go-microservices-example">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_white_rus.svg">
+        <img src="https://raw.githubusercontent.com/Hexlet/brand-assets/master/images/svg/hexlet_wordmark_primary_rus.svg" alt="Хекслет" height="64">
+    </picture>
+</a>
+
 # Микросервисы на Go
 
-В примерах к курсу мы разрабатываем приложение для аудита веб-страниц. Клиент отправляет адрес страницы и получает отчёт о том, каких заголовков безопасности не хватает в HTTP-ответе. В монолите всю работу выполняет один процесс. Затем мы разделяем приём заявок, проверку страниц и подготовку отчётов между сервисами.
+[![Tests](https://github.com/hexlet-components/go-microservices-example/actions/workflows/test.yml/badge.svg)](https://github.com/hexlet-components/go-microservices-example/actions/workflows/test.yml)
+
+</div>
+
+Проект создаёт и поддерживает команда [Хекслета](https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=go-microservices-example), образовательного проекта.
+
+В примерах к курсу «Микросервисы на Go» мы разрабатываем приложение для аудита веб-страниц. Клиент отправляет адрес страницы и получает отчёт о том, каких заголовков безопасности не хватает в HTTP-ответе. В монолите всю работу выполняет один процесс. Затем мы разделяем приём заявок, проверку страниц и подготовку отчётов между сервисами.
 
 Каждый [пример из курса](#примеры-по-порядку-курса) можно запустить отдельно. В примере про Saga магазин снимает резерв товара, если покупателю отказали в оплате.
 
-## Быстрый старт
+## Запуск
 
 Для Linux или macOS понадобятся Git, Bash, curl, tar, shasum и [mise](https://mise.jdx.dev/). В CI мы используем mise версии `2026.12.10`. Версии Go и других инструментов для каждого примера заданы в его _mise.toml_.
 
@@ -103,7 +118,7 @@ mise daemons stop
 
 Примеры используют одни и те же порты. PostgreSQL слушает порт `57438` и обслуживает базы `requests`, `checks` и `reports`. У каждой базы своя роль. Клиенты Kafka подключаются к порту `19092`. Используйте пароли и ключи из примеров только для локальной работы с учебными данными.
 
-## Проверка всех примеров
+## Проверки
 
 Остановите фоновые процессы и просмотрите файлы _mise.toml_. Следующая команда разрешает mise выполнять задачи во всех папках репозитория. Запустите её из каталога _go-microservices-example_.
 
