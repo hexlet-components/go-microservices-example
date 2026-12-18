@@ -1,5 +1,31 @@
-# Асинхронный аудит
+# Событийная архитектура
 
-Из каталога example команда bash setup.sh поднимает PostgreSQL и Kafka и создаёт топики. В отдельных терминалах команды bash run.sh site, bash run.sh api, bash run.sh checks и bash run.sh reports запускают процессы. Команда bash run.sh token выдаёт учебный JWT. Роль api слушает8080, reports8082, site8090. Для независимого опыта используется пустое локальное окружение; схема снимка содержит последовательную запись и публикацию, outbox здесь ещё не добавлен.
+```bash
+mise trust
+mise install
+mise run test
+```
 
-Интеграционный TestRealPipeline использует AUDIT_TEST_BROKERS, AUDIT_TEST_REQUESTS_DSN, AUDIT_TEST_CHECKS_DSN и AUDIT_TEST_REPORTS_DSN. Каждый запуск создаёт собственные схемы, топики и группы.
+Чтобы увидеть незавершённый отчёт, после `mise run start` выполните `mise daemons stop checks`. Создайте заявку и прочитайте отчёт. После `mise daemons start checks` повторите чтение с прежним идентификатором.
+
+## Проверка через HTTP
+
+Выполните команды в той же папке. При повторном запуске измените ключ запроса, если хотите создать новую заявку.
+
+```bash
+mise run start
+token=$(mise exec -- .lab/audit -role token)
+curl -sS -X POST http://127.0.0.1:8080/audits \
+  -H "Authorization: Bearer $token" \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: first' \
+  -d '{"url":"http://localhost:8090/"}'
+```
+
+Скопируйте значение `audit_id` из ответа и подставьте его вместо `ID`.
+
+```bash
+curl -sS -H "Authorization: Bearer $token" http://127.0.0.1:8080/audits/ID/report
+```
+
+После работы остановите процессы командой `mise daemons stop`.

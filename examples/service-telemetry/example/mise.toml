@@ -1,0 +1,27 @@
+[settings]
+experimental = true
+
+[tools]
+go = "1.27.5"
+pitchfork = "2.39.0"
+
+[daemons.telemetry]
+run = "exec .lab/telemetry"
+ready_port = 8155
+
+[daemons.prometheus]
+run = "exec .lab/prometheus/prometheus --config.file=prometheus.yml --storage.tsdb.path=.lab/metrics --web.listen-address=127.0.0.1:19128"
+depends = ["telemetry"]
+ready_port = 19128
+
+[tasks.setup]
+run = "bash ../../../scripts/lab.sh prometheus telemetry"
+
+[tasks.start]
+run = ["mise run setup","mise daemons start"]
+
+[tasks.test]
+run = ["mise run setup","go test -count=1 -v ./..."]
+
+[tasks.smoke]
+run = "go run ../../../scripts/smoke.go metrics"

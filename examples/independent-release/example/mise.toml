@@ -1,0 +1,34 @@
+[settings]
+experimental = true
+
+[tools]
+go = "1.27.5"
+pitchfork = "2.39.0"
+postgres = "18.7"
+java = "temurin-21"
+
+[env]
+DATABASE_URL = "postgres://checks:checks-local@127.0.0.1:57438/checks?sslmode=disable"
+RELEASE_TEST_DATABASE_URL = "postgres://checks:checks-local@127.0.0.1:57438/checks?sslmode=disable"
+KAFKA_BROKERS = "127.0.0.1:19092"
+LOG_DIR = "{{config_root}}/.lab/kafka-logs"
+
+[daemons.pg]
+run = "exec postgres -D .lab/db -p 57438 -k '' -h 127.0.0.1"
+ready_cmd = "pg_isready -h 127.0.0.1 -p 57438 -d requests -U requests"
+
+[daemons.broker]
+run = "exec .lab/kafka/bin/kafka-server-start.sh .lab/server.properties"
+ready_port = 19092
+
+[tasks.setup]
+run = ["bash ../../../scripts/lab.sh pg broker","go run ./cmd/setup"]
+
+[tasks.start]
+run = ["mise run setup","mise daemons start"]
+
+[tasks.test]
+run = ["mise run setup","mise daemons start pg broker","go test -count=1 -v ./..."]
+
+[tasks.smoke]
+run = "pg_isready -h 127.0.0.1 -p 57438 -d requests -U requests && .lab/kafka/bin/kafka-topics.sh --bootstrap-server $KAFKA_BROKERS --list"

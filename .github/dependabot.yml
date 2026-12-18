@@ -2,23 +2,35 @@ version: 2
 updates:
   - package-ecosystem: gomod
     directories:
+      - /examples/apache-kafka/example
+      - /examples/api-gateway/example
       - /examples/asynchronous-communication/example
       - /examples/basic-application/example
+      - /examples/commands-and-events/example
+      - /examples/consumer-offsets/example
       - /examples/contract-evolution/example
       - /examples/data-and-events/example
+      - /examples/data-ownership/example
       - /examples/database-evolution/example
       - /examples/distributed-tracing/example
       - /examples/fault-isolation/example
       - /examples/idempotent-consumer/example
       - /examples/independent-release/example
       - /examples/message-failures/example
+      - /examples/message-processing/example
+      - /examples/modular-monolith/example
+      - /examples/opentelemetry/example
       - /examples/partial-failures/example
+      - /examples/protocol-buffers/example
       - /examples/retries/creation-example
       - /examples/retries/example
+      - /examples/saga/example
+      - /examples/service-boundaries/example
       - /examples/service-communication/example
       - /examples/service-configuration/example
       - /examples/service-extraction/example
       - /examples/service-lifecycle/example
+      - /examples/service-logging/example
       - /examples/service-security/example
       - /examples/service-telemetry/example
       - /examples/synchronous-communication/example

@@ -1,0 +1,28 @@
+[settings]
+experimental = true
+
+[tools]
+go = "1.27.5"
+pitchfork = "2.39.0"
+
+[env]
+OTLP_ENDPOINT = "127.0.0.1:4317"
+
+[daemons.jaeger]
+run = "exec .lab/jaeger/jaeger"
+ready_port = 16686
+
+[tasks.trace]
+run = "go run ."
+
+[tasks.setup]
+run = "bash ../../../scripts/lab.sh jaeger"
+
+[tasks.start]
+run = ["mise run setup","mise daemons start"]
+
+[tasks.test]
+run = ["mise run setup","go test -count=1 -v ./..."]
+
+[tasks.smoke]
+run = "go run ../../../scripts/smoke.go trace"

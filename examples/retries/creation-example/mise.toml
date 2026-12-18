@@ -1,0 +1,27 @@
+[settings]
+experimental = true
+
+[tools]
+go = "1.27.5"
+pitchfork = "2.39.0"
+postgres = "18.7"
+
+[env]
+DATABASE_URL = "postgres://requests:requests-local@127.0.0.1:57438/requests?sslmode=disable"
+AUDIT_TEST_DATABASE_URL = "postgres://requests:requests-local@127.0.0.1:57438/requests?sslmode=disable"
+
+[daemons.pg]
+run = "exec postgres -D .lab/db -p 57438 -k '' -h 127.0.0.1"
+ready_cmd = "pg_isready -h 127.0.0.1 -p 57438 -d requests -U requests"
+
+[tasks.setup]
+run = "bash ../../../scripts/lab.sh pg"
+
+[tasks.start]
+run = ["mise run setup","mise daemons start"]
+
+[tasks.test]
+run = ["mise run setup","mise daemons start pg","go test -count=1 -v ./..."]
+
+[tasks.smoke]
+run = "pg_isready -h 127.0.0.1 -p 57438 -d requests -U requests"

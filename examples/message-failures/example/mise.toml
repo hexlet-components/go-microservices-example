@@ -1,0 +1,27 @@
+[settings]
+experimental = true
+
+[tools]
+go = "1.27.5"
+pitchfork = "2.39.0"
+java = "temurin-21"
+
+[env]
+KAFKA_BROKERS = "127.0.0.1:19092"
+LOG_DIR = "{{config_root}}/.lab/kafka-logs"
+
+[daemons.broker]
+run = "exec .lab/kafka/bin/kafka-server-start.sh .lab/server.properties"
+ready_port = 19092
+
+[tasks.setup]
+run = "bash ../../../scripts/lab.sh broker"
+
+[tasks.start]
+run = ["mise run setup","mise daemons start"]
+
+[tasks.test]
+run = ["mise run setup","mise daemons start broker","go test -count=1 -v ./..."]
+
+[tasks.smoke]
+run = ".lab/kafka/bin/kafka-topics.sh --bootstrap-server $KAFKA_BROKERS --list"
